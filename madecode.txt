@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(to bottom, #ffefba, #ffffff);
+        text-align: center;
+        overflow: hidden;
+    }
+    h1 {
+        color: #ff4081;
+        font-size: 3em;
+        margin-top: 50px;
+    }
+    #balloons {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    .balloon {
+        width: 50px;
+        height: 70px;
+        background-color: red;
+        border-radius: 50% 50% 50% 50%;
+        position: absolute;
+        bottom: -100px;
+        animation: float 5s linear infinite;
+    }
+    @keyframes float {
+        0% { bottom: -100px; }
+        100% { bottom: 100%; }
+    }
+    #messageBtn {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        margin-top: 30px;
+        cursor: pointer;
+        background-color: #ff4081;
+        color: white;
+        border: none;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday!</h1>
+<div id="balloons"></div>
+<button id="messageBtn">Open Your Surprise 🎁</button>
+
+<script>
+    // Create balloons
+    for(let i=0; i<20; i++){
+        let balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * 95 + '%';
+        balloon.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+        balloon.style.animationDuration = 4 + Math.random()*3 + 's';
+        document.getElementById('balloons').appendChild(balloon);
+    }
+
+    // Step by step message
+    const messages = [
+        "🎂 Wishing you a day full of happiness!",
+        "🎁 And a year full of joy and surprises!",
+        "🥳 Keep smiling and shining bright!"
+    ];
+
+    let index = 0;
+    document.getElementById('messageBtn').addEventListener('click', function(){
+        if(index < messages.length){
+            alert(messages[index]);
+            index++;
+        } else {
+            alert("💖 Have an amazing birthday! 💖");
+        }
+    });
+</script>
+
+</body>
+</html>
